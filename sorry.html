@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message for You...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Cool, vibrant gradient */
+            --bg-grad-start: #667eea;
+            --bg-grad-end: #764ba2;
+            --text-color: #ffffff;
+            --button-bg: #ffffff;
+            --button-text: #764ba2;
+            --shadow-color: rgba(0, 0, 0, 0.15);
+            --card-text: #333;
+            --highlight: #f093fb;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            /* Applying the cool gradient */
+            background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: var(--text-color);
+        }
+
+        /* Container for sparkles/graphics */
+        #sparkle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: var(--text-color);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatUp 5s ease-in-out infinite;
+            width: 5px;
+            height: 5px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            position: absolute;
+            z-index: 2;
+            animation: fadeIn 1s ease-in-out forwards;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1, h2 {
+            font-family: 'Pacifico', cursive;
+            font-weight: normal;
+            text-shadow: 2px 2px 8px var(--shadow-color);
+        }
+        
+        p {
+            line-height: 1.7;
+            font-size: 1.1rem;
+            max-width: 500px;
+        }
+
+        /* --- Page 1: Introduction --- */
+        #page-1 h1 {
+            font-size: clamp(2.5rem, 10vw, 4.5rem);
+            margin-bottom: 20px;
+            animation: bounceIn 1s 0.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+            transform: scale(0);
+        }
+
+        @keyframes bounceIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .action-button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--button-text);
+            background-color: var(--button-bg);
+            border: none;
+            border-radius: 50px; /* Fun bubbly button */
+            cursor: pointer;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .action-button:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow-color);
+        }
+        
+        /* --- Page 2: Sorry "Pout" --- */
+        
+        /* CSS Animated Pouting Emoji */
+        .pout-emoji {
+            width: 150px;
+            height: 150px;
+            background: #FFDC6A; /* Emoji yellow */
+            border-radius: 50%;
+            position: relative;
+            margin-bottom: 20px;
+            border: 5px solid rgba(0,0,0,0.1);
+            animation: pop 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .pout-emoji .eye {
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background: var(--card-text);
+            border-radius: 50%;
+            top: 50px;
+            animation: sad-blink 3s infinite;
+        }
+        .pout-emoji .eye.left { left: 40px; }
+        .pout-emoji .eye.right { right: 40px; }
+        
+        .pout-emoji .mouth {
+            position: absolute;
+            width: 50px;
+            height: 25px;
+            border: 5px solid var(--card-text);
+            border-top-color: transparent;
+            border-left-color: transparent;
+            border-right-color: transparent;
+            border-radius: 50%;
+            bottom: 30px;
+            left: 50px;
+            transform: rotate(10deg);
+        }
+        
+        /* Pouty "blush" */
+        .pout-emoji .blush {
+            position: absolute;
+            width: 25px;
+            height: 10px;
+            background: #ff9a9e;
+            border-radius: 50%;
+            top: 75px;
+            opacity: 0.7;
+        }
+        .pout-emoji .blush.left { left: 15px; }
+        .pout-emoji .blush.right { right: 15px; }
+
+        @keyframes pop {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+        
+        @keyframes sad-blink {
+            0%, 40%, 100% { transform: scaleY(1); }
+            45% { transform: scaleY(0.1); }
+        }
+
+        
+        /* --- Page 3: Gift Card --- */
+        .card-container {
+            perspective: 1500px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            width: 350px;
+            height: 500px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: openCard 2.5s 0.5s forwards;
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Front of the card */
+        .card-front {
+            background: var(--text-color);
+            transform: rotateY(180deg);
+            z-index: 1;
+            color: var(--button-text);
+        }
+        
+        .card-front h2 { font-size: 2.5rem; }
+
+        /* Inside of the card */
+        .card-inside {
+            background-color: #fff;
+            transform: rotateY(0deg);
+            z-index: 2;
+            padding: 25px;
+            box-sizing: border-box;
+            color: var(--card-text);
+        }
+        
+        .card-inside h2 {
+            font-size: 2rem;
+            color: var(--button-text);
+            margin: 0 0 10px 0;
+        }
+
+        .card-inside p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin: 0;
+            color: #555;
+        }
+        
+        @keyframes openCard {
+            from { transform: rotateY(180deg); }
+            to { transform: rotateY(0deg); }
+        }
+        
+        /* Final Message */
+        #final-message {
+            display: none;
+            margin-top: 20px;
+            font-size: 2rem;
+            font-family: 'Pacifico', cursive;
+            color: var(--text-color);
+            animation: bounceIn 1s forwards;
+        }
+        
+        /* Confetti for final click */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f00;
+            opacity: 0;
+            animation: confetti-fall 2s ease-out forwards;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotateZ(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .card {
+                width: 90vw;
+                height: 75vh;
+            }
+            .card-inside p {
+                font-size: 0.9rem;
+            }
+            .pout-emoji {
+                width: 120px;
+                height: 120px;
+            }
+            .pout-emoji .eye { top: 40px; }
+            .pout-emoji .mouth { left: 35px; }
+            .pout-emoji .blush { top: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sparkle Graphic Container -->
+    <div id="sparkle-container"></div>
+
+    <!-- Page 1: Introduction -->
+    <div id="page-1" class="page active">
+        <h1>To my one-and-only... Chu Chu 💖</h1>
+        <p>(Yep, that's you, Winnie... my favorite Khushi! 😉)</p>
+        <button class="action-button" onclick="goToPage2()">I messed up... open this? 🙏</button>
+    </div>
+
+    <!-- Page 2: Sorry Page -->
+    <div id="page-2" class="page">
+        <div class="pout-emoji">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="blush left"></div>
+            <div class="blush right"></div>
+            <div class="mouth"></div>
+        </div>
+        <p>
+            <strong>Okay, okay... I'm really sorry 🥺</strong><br>
+            I was a total dummy, my brain was clearly offline.<br>
+            But... you know you're my favorite person, right?<br>
+            Even when you're being your adorable, stubborn 'Khushi' self. 😜<br>
+            My day is like 90% less fun without my bestie.
+            <br><strong>Forgive your favorite idiot? 🤞</strong>
+        </p>
+        <button class="action-button" onclick="goToPage3()">Ugh, fine. What's the 'gift'? 🎁</button>
+    </div>
+
+    <!-- Page 3: Gift Card -->
+    <div id="page-3" class="page">
+        <div class="card-container">
+            <div class="card">
+                <div class="card-face card-front">
+                    <h2>A Top-Secret Note...</h2>
+                    <p>(For Ms. Khushi's eyes only 🤫)</p>
+                </div>
+                <div class="card-face card-inside">
+                    <h2>To my Partner-in-Crime (Winnie! 🐻)</h2>
+                    <p>
+                        Okay, for real... you mean a *lot* to me.<br>
+                        You're the 'Chu Chu' to my crazy train. 🚂<br>
+                        You're the only person who *gets* my weirdness.<br>
+                        The only one I want to spam with 100 memes at 2 AM.<br>
+                        Honestly, life is just... *better* with you. Full stop.<br>
+                        Thinking of not having you as my bestie? Nope. Not an option.<br>
+                        <strong>You're stuck with me, Winnie-the-Pooh! 🍯</strong><br>
+                        So... are we good? 💖<br>
+                        <br>
+                        <em>- Your favorite idiot</em>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <button class="action-button" id="final-button" onclick="finalClick()">Okay, idiot... you're forgiven!❤️</button>
+        <h2 id="final-message">YES! We're good! 😄</h2>
+    </div>
+
+    <script>
+        const page1 = document.getElementById('page-1');
+        const page2 = document.getElementById('page-2');
+        const page3 = document.getElementById('page-3');
+        const sparkleContainer = document.getElementById('sparkle-container');
+        
+        // --- Create background sparkles ---
+        function createSparkles() {
+            for (let i = 0; i < 30; i++) {
+                let sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.animationDelay = Math.random() * 5 + 's';
+                sparkle.style.transform = `scale(${Math.random() * 0.5 + 0.5})`;
+                sparkleContainer.appendChild(sparkle);
+            }
+        }
+
+        // --- Navigation ---
+        function goToPage2() {
+            page1.classList.remove('active');
+            page2.classList.add('active');
+        }
+
+        function goToPage3() {
+            page2.classList.remove('active');
+            page3.classList.add('active');
+        }
+
+        // --- Final Click Action ---
+        function finalClick() {
+            // Hide button, show message
+            document.getElementById('final-button').style.display = 'none';
+            document.getElementById('final-message').style.display = 'block';
+            
+            // Trigger confetti burst
+            createConfettiBurst();
+        }
+        
+        function createConfettiBurst() {
+            const colors = ['#f093fb', '#f5576c', '#4facfe', '#ffffff', '#FFDC6A'];
+            for (let i = 0; i < 100; i++) {
+                let confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 0.2 + 's';
+                confetti.style.transform = `scale(${Math.random() * 0.8 + 0.5})`;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        }
+
+        // --- Start ---
+        window.onload = createSparkles;
+
+    </script>
+</body>
+</html>
